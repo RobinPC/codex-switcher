@@ -7,7 +7,6 @@ This fork deliberately does not install release artifacts from the upstream repo
 - OAuth tokens and API keys are stored in the operating-system credential store. `accounts.json` contains metadata and empty credential fields only.
 - The hardened fork has no browser/LAN backend and exposes no credential-export commands. Legacy imports remain available only for migrating existing backups.
 - The release signing key is not stored in Git. GitHub receives it only through the protected `release` environment.
-- Upstream commits are proposed as pull requests. They are never merged or released automatically.
 - Pull requests build the frontend, test the Rust backend, review dependency changes, and summarize security-sensitive files.
 - GitHub Actions are pinned to full commit hashes. Dependabot proposes action updates for review.
 - Releases are built for Windows only and must originate from the current `main` commit with a tag matching the application version.
@@ -25,15 +24,14 @@ The checks block a normal merge when they fail. The `Security impact` job identi
 
 The protected `release` environment also requires a separate manual approval. Never approve it before confirming that the workflow is building the expected current `main` commit.
 
-## Reviewing an upstream update
+## Reviewing a change
 
-1. Open the PR created by `Propose upstream update`.
-2. Read the `Security impact` job summary before the general diff.
-3. Inspect every change to authentication, storage, HTTP endpoints, process execution, Tauri permissions, updater settings, dependencies, and workflows.
-4. Confirm that `src-tauri/tauri.conf.json` still points to `RobinPC/codex-switcher` and contains this fork's public update key.
-5. Confirm that `src-tauri/src/auth/storage.rs` still removes credentials from the disk representation and fails closed if the credential store is unavailable.
-6. Merge only after all required checks pass and the sensitive diff is understood.
-7. Publish a release only after the reviewed update has landed on `main`.
+1. Read the `Security impact` job summary before the general diff.
+2. Inspect every change to authentication, storage, HTTP endpoints, process execution, Tauri permissions, updater settings, dependencies, and workflows.
+3. Confirm that `src-tauri/tauri.conf.json` still points to `RobinPC/codex-switcher` and contains this fork's public update key.
+4. Confirm that `src-tauri/src/auth/storage.rs` still removes credentials from the disk representation and fails closed if the credential store is unavailable.
+5. Merge only after all required checks pass and the sensitive diff is understood.
+6. Publish a release only after the reviewed update has landed on `main`.
 
 ## Release signing and recovery
 
